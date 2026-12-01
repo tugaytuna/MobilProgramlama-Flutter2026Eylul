@@ -10,6 +10,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       title: 'İlk Proje',
       theme: ThemeData(
         colorScheme: .fromSeed(
@@ -43,8 +44,23 @@ class _MyHomePageState extends State<MyHomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        actions: <Widget>[
+          IconButton(
+            icon: const Icon(Icons.cloud_download),
+            tooltip: 'İndir',
+            onPressed: () {
+              setState(() {
+                _counter = 0;
+              });
 
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Dosya indiriliyor...')),
+              );
+            },
+          ),
+        ],
+
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text("Proje 1"),
       ),
       body: Center(
@@ -74,8 +90,8 @@ class _MyHomePageState extends State<MyHomePage> {
         },
         tooltip: 'Increment',
         child: const Icon(Icons.navigation),
-        foregroundColor: Color.fromARGB(255, 0, 0, 255),
-        backgroundColor: Color.fromARGB(255, 179, 255, 0),
+        foregroundColor: Color.fromARGB(255, 255, 255, 255),
+        backgroundColor: Color.fromARGB(255, 0, 0, 0),
       ),
     );
   }
