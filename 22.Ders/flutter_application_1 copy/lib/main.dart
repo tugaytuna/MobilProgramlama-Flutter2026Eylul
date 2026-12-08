@@ -33,6 +33,8 @@ class MyHomePage extends StatefulWidget {
 
 class _MyHomePageState extends State<MyHomePage> {
   int _counter = 0;
+  final TextEditingController controller1 = TextEditingController();
+  String metin = ".";
 
   void _besarttir() {
     setState(() {
@@ -74,17 +76,29 @@ class _MyHomePageState extends State<MyHomePage> {
                 color: Color.fromARGB(255, 25, 54, 50),
                 fontSize: 34,
                 fontWeight: FontWeight(800),
+                decoration: TextDecoration.underline,
               ),
             ),
             Text(
-              "Tugay Tuna",
+              metin,
               style: TextStyle(color: Color.fromARGB(255, 255, 174, 0)),
+            ),
+            TextField(
+              controller: controller1,
+              decoration: InputDecoration(
+                border: OutlineInputBorder(),
+                labelText: 'isim soyisim',
+                hintText: 'bilgilerinizi giriniz...',
+              ),
+              textAlign: TextAlign.center,
             ),
             ElevatedButton(
               onPressed: () {
-                _besarttir();
+                setState(() {
+                  metin = controller1.text;
+                });
               },
-              child: Text("Tıkla!"),
+              child: Text("Gönder!"),
             ),
           ],
         ),
