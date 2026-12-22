@@ -35,6 +35,9 @@ class _MyHomePageState extends State<MyHomePage> {
   int _counter = 0;
   final TextEditingController controller1 = TextEditingController();
   String metin = ".";
+  String sehir = "İstanbul";
+  List<String> sehirler = ["İstanbul", "İzmir", "Ankara"];
+  String? secilenSehir = "İstanbul";
 
   void _besarttir() {
     setState(() {
@@ -99,6 +102,20 @@ class _MyHomePageState extends State<MyHomePage> {
                 });
               },
               child: Text("Gönder!"),
+            ),
+            DropdownButton<String>(
+              value: secilenSehir,
+              items: sehirler.map((eleman) {
+                return DropdownMenuItem<String>(
+                  child: Text(eleman),
+                  value: eleman,
+                );
+              }).toList(),
+              onChanged: (secilen) {
+                setState(() {
+                  secilenSehir = secilen;
+                });
+              },
             ),
           ],
         ),
